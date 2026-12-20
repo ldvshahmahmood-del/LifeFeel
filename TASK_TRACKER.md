@@ -63,8 +63,11 @@ Legend: [x] done · [ ] pending · [~] in progress
 - [x] Bug found and fixed: activity page scrolled sideways on phones
 - [ ] Manual items: print/PDF, real Wi-Fi drop, screen reader, real device audio, user session, live Supabase
 
-## Phase 9 - Documentation and demo
-- [ ] Not started
+## Phase 9 - Documentation and demo (done, owner actions pending)
+- [x] README, DEMO_GUIDE, FINAL_AUDIT, SUBMISSION_CHECKLIST, COMPLETE_PROJECT_GUIDE_AND_CODE_EXPLANATION
+- [x] Six project skills in .claude/skills
+- [ ] Owner: git identity, GitHub repo + push, demo video/link, contributions page, rehearse demo, lecturer questions (ADR-03, reward visibility)
+- [ ] Not yet done: DEMO_GUIDE never rehearsed end to end by a person; the guide's line numbers must be rechecked if code changes
 
 ## Development log
 | Date | Decision | Files | Reason |
@@ -85,3 +88,4 @@ Legend: [x] done · [ ] pending · [~] in progress
 | 2026-12-20 | Phase 7: aria-disabled instead of disabled for wrong answers; focus moves to next question; production CSP meta tag | ChoiceActivity.jsx, vite.config.js | Keyboard users lost focus (found by the keyboard e2e test); QA1/QA5 |
 | 2026-12-20 | Latency probe now starts at event.timeStamp and ends after paint | utils/latency.js | Earlier single-sample probe started inside the handler and under-reported |
 | 2026-12-20 | Phase 8: responsive fix (Visual wraps, min-w-0 on activity grids) | Visual.jsx, ChoiceActivity.jsx, SortActivity.jsx | 375 px test found sideways scrolling |
+| 2026-12-20 | Phase 9 documents written from the real code; guide explains core files line by line, the rest by purpose | *.md, .claude/skills | Assignment deliverables |
