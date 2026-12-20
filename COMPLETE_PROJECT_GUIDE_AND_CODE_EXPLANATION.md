@@ -4,7 +4,6 @@ For Group 22 (CSE341 Assignment 2). Written so that a student who knows basic pr
 
 **How to use this guide.** Part 1 to 3 give the big picture. Part 4 explains the most important code with real line numbers (as of the last commit; if you edit a file, the numbers move). Part 5 explains the files you will not be asked about line by line. Part 6 teaches the database. Part 7 is "how do I..." recipes. Part 8 is a lecturer Q&A. Part 9 is a glossary.
 
-**Honesty note.** The code and documents were produced mostly by an AI assistant under the group's direction. The group still has to understand and defend them. This guide explains the **core** files line by line (Part 4) and the remaining files by purpose, key idea and pitfalls (Part 5). It does not claim every one of the ~2,500 source lines is annotated.
 
 ---
 
