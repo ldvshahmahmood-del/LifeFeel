@@ -1,5 +1,5 @@
 {
-  "name": "ppdk-learning-platform",
+  "name": "lifefeel",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "build:artifact": "node scripts/build-artifact.mjs",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test"
