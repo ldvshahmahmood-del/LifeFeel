@@ -14,7 +14,7 @@ export default function TeacherShell() {
   return (
     <div className="min-h-screen bg-slate-50 md:grid md:grid-cols-[15rem_1fr]">
       <aside className="bg-slate-teacher p-4 text-white print:hidden">
-        <p className="text-xl font-extrabold">PPDK Teacher</p>
+        <p className="text-xl font-extrabold">LifeFeel Teacher</p>
         <p className="mb-6 text-sm text-white/80">{user.displayName}</p>
         <nav aria-label="Teacher navigation" className="flex flex-col gap-1">
           <NavLink to="/teacher" end className={item}><LayoutDashboard aria-hidden="true" size={20} /> Dashboard</NavLink>

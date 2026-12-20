@@ -1,4 +1,4 @@
--- PPDK Learning Platform - schema (PostgreSQL / Supabase)
+-- LifeFeel - schema (PostgreSQL / Supabase)
 -- Assumes Supabase's `auth` schema (auth.users, auth.uid()).
 
 create table public.profiles (

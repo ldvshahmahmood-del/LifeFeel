@@ -1,4 +1,4 @@
-# Test Cases: PPDK Learning Platform
+# Test Cases: LifeFeel
 
 Status is from the last run (2026-12-20). **Pass** = automated test passed. **Manual** = not automated, not run, listed so it can be done before the demo. Unit test names are quoted from the suite so you can find them with `npx vitest run -t "<name>"`.
 

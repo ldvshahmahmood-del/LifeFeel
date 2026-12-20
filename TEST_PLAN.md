@@ -1,4 +1,4 @@
-# Test Plan: PPDK Learning Platform
+# Test Plan: LifeFeel
 
 Group 22, CSE341 Assignment 2. Last full run: 2026-12-20, **71/71 unit and integration tests and 23/23 browser tests passed, 0 flaky, 0 skipped.**
 

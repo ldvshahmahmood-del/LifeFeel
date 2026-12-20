@@ -1,4 +1,4 @@
-# ARCHITECTURE — PPDK Learning Platform
+# ARCHITECTURE — LifeFeel
 
 Derived from Assignment 1 (LifeFeel): three-tier, modular, role-based access, centralised storage, web-based. 4+1 views are in the A1 report; this document maps the prototype to them.
 

@@ -1,4 +1,4 @@
-# REQUIREMENTS — PPDK Learning Platform (CKS221/CSE341 Assignment 2)
+# REQUIREMENTS — LifeFeel (CKS221/CSE341 Assignment 2)
 
 Source of truth: Assignment 1 report "LifeFeel" (Group 22, 15/11/2026) and the Assignment 1&2 instruction PDF.
 Scope decision (confirmed by the student): **LifeFeel's emotion module is the flagship core; five further categories are added as modules on the same activity engine.**

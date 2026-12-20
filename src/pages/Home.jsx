@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen max-w-4xl flex-col justify-center gap-10 px-6 py-12">
       <header>
-        <h1 className="text-4xl font-extrabold">PPDK Learning Platform</h1>
+        <h1 className="text-4xl font-extrabold">LifeFeel</h1>
         <p className="mt-2 text-xl text-ink-soft">Learning together, one small step at a time.</p>
       </header>
       <div className="grid gap-6 sm:grid-cols-2">

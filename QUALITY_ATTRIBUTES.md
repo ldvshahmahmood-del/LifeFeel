@@ -1,4 +1,4 @@
-# Quality Attributes: PPDK Learning Platform
+# Quality Attributes: LifeFeel
 
 Group 22, CSE341 Assignment 2. Every claim below points to a test you can re-run. Where something is **not** proven, it says so under "Limitations".
 
@@ -122,14 +122,14 @@ Raw numbers from the last run are saved in `docs/evidence/*.json`.
 - Production build, Chrome 159, 1024x768, localhost, demo mode. Second condition uses 4x CPU throttling as a rough stand-in for a slow tablet.
 - The test fails if p95 or worst case reaches 100 ms.
 
-**Results (three full runs on the same machine; range shown).**
+**Results (four full runs on the same machine; range shown).**
 
 | Condition | p50 | p95 | worst | Verdict |
 |-----------|-----|-----|-------|---------|
-| Normal CPU | 14 to 15 ms | 19 to 27 ms | 26 to 32 ms | well under 100 ms |
-| 4x CPU throttle | 36 to 40 ms | 59 to 64 ms | 83 to 96 ms | under 100 ms, thin margin |
+| Normal CPU | 13 to 15 ms | 19 to 27 ms | 26 to 34 ms | well under 100 ms |
+| 4x CPU throttle | 36 to 40 ms | 52 to 64 ms | 69 to 96 ms | under 100 ms, thin margin |
 
-- The slowest sample in every run was the **first tap after page load** (cold). In the 4x case it was 83 to 96 ms, close to the limit.
+- The slowest sample in every run was the **first tap after page load** (cold). In the 4x case it was 69 to 96 ms, close to the limit.
 - Sound: the tone is scheduled 3 to 5 ms after the tap (normal) and about 19 to 24 ms (4x). This is when the audio was *queued*.
 - Size: entry bundle 100.5 KB gzip (JS+CSS), all assets 123.8 KB gzip (`docs/evidence/bundle.json`).
 
