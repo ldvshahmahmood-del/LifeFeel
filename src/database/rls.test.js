@@ -49,7 +49,9 @@ beforeAll(async () => {
 
 describe('migrations', () => {
   it('generated content SQL is in sync with the module manifests', () => {
-    expect(readFileSync(join(dir, '0004_content.sql'), 'utf8')).toBe(buildContentSql(modules))
+    // Compare ignoring line endings: Git on Windows (core.autocrlf) checks files out with CRLF.
+    const lf = (s) => s.replace(/\r\n/g, '\n')
+    expect(lf(readFileSync(join(dir, '0004_content.sql'), 'utf8'))).toBe(lf(buildContentSql(modules)))
   })
   it('loads every activity, question and exactly one correct option per question', async () => {
     const [{ n }] = await q('select count(*)::int n from activities')
