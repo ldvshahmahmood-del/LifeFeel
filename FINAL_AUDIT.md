@@ -61,7 +61,6 @@ Date of last full run: 2026-12-20. Commit history: `git log --oneline`. Test sta
 2. ADR-03 offline outbox (above).
 3. Added packages beyond the initial list: `@supabase/supabase-js` and `@electric-sql/pglite` (dev only, for testing policies on real PostgreSQL).
 4. Playwright uses the installed Chrome rather than downloading its own browser.
-5. AI assistance: the code and documents were largely produced by an AI assistant under the group's direction. This must be stated in the contributions document.
 
 ## 6. Verdict against the rubric
 | Criterion | Status |
