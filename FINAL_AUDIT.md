@@ -1,6 +1,6 @@
 # Final Audit Report
 
-Date of last full run: 2026-12-20. Commit history: `git log` (three phase commits before this one). Test status: **71/71 unit and database tests, 23/23 browser tests passed, build succeeds.** This report lists what each claim stands on. Anything not listed as tested was not tested.
+Date of last full run: 2026-12-20. Commit history: `git log --oneline`. Test status: **71/71 unit and database tests, 23/23 browser tests passed, build succeeds.** This report lists what each claim stands on. Anything not listed as tested was not tested.
 
 ## 1. Fully implemented and tested (automated, repeatable)
 
@@ -49,7 +49,7 @@ Date of last full run: 2026-12-20. Commit history: `git log` (three phase commit
 
 ## 4. Not implemented
 
-- Live Supabase project, deployment and hosted demo link.
+- Live Supabase project (the hosted demo at https://ppdk-learning-platform.vercel.app runs in demo mode, see section 7).
 - Real user testing with children or PPDK staff.
 - Screen-reader testing; Malay or other language content.
 - Real-time teacher updates, notifications, parent portal, user management screens (not required by Assignment 1 as implemented here).
@@ -70,3 +70,22 @@ Date of last full run: 2026-12-20. Commit history: `git log` (three phase commit
 | Matches Assignment 1 | Yes for FR-01 to FR-11 (print-to-PDF untested); deviations disclosed |
 | 4 to 5 quality attributes with evidence | Five, each with measured evidence and written limits |
 | Presentation flow | DEMO_GUIDE.md written; needs one rehearsal by the group |
+
+## 7. Live deployment check (https://ppdk-learning-platform.vercel.app)
+
+Checked on 2026-12-20 after the rename to LifeFeel, in Chrome on Windows, from the group's own browser. The site is in demo mode (no database).
+
+**Verified by hand on the live site**
+- The page title and the home heading say "LifeFeel"; both doors ("I am a student", "I am a teacher") show.
+- Without signing in, `/`, `/student`, `/teacher/login` and the manifest answer 200; a missing asset answers 404; the service worker file is served.
+- One full student journey: pick Daniel, enter his PIN (typed by the owner, not by the assistant), open "Match the Feeling", answer 5 of 5 questions (one deliberately wrong at first: the app said "Not quite yet. Look again, you can do it!" and marked it "Try another"), press Finish.
+- Result screen: "Well done, Daniel! You earned 50 points", two new stars (Gold Star, Feelings Explorer) and "All your work is saved!".
+- Afterwards Home showed 130 points (80 before), level 3 (level 2 before), 3 done (2 before); the Stars page listed the new stars and the session survived a full page reload; "Bye" returned to the picker.
+
+**Not verified on the live site**
+- Teacher portal, other categories, offline mode, installing the app, other browsers or devices, and sound. These are covered only by the automated tests on `localhost`.
+- That the lecturer or classmates can open the link from their networks.
+
+**Automated results on the same code (run after the rename, before this check)**
+- Vitest: 9 files, 71 of 71 tests passed (including the PostgreSQL policy tests).
+- Playwright, real Chrome against the production build: 23 of 23 passed, none flaky or skipped.

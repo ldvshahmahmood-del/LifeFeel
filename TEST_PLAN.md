@@ -63,3 +63,8 @@ node scripts/bundle-report.mjs # bundle size after a build
 
 ## 9. Traceability
 Requirement to test case mapping is in `TEST_CASES.md` (section "Traceability").
+
+## Latest full run (2026-12-20, after the LifeFeel rename)
+- `npm test`: 9 test files, **71 of 71** passed.
+- `npm run test:e2e`: **23 of 23** passed (about 1.5 minutes).
+- Hand check of the hosted copy: see FINAL_AUDIT.md section 7.

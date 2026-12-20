@@ -26,7 +26,9 @@ Things only the group can do are marked **YOU**. Do not paste passwords or keys 
 - [ ] Send the lecturer the link. If access needs credentials, send them through the channel the course specifies, never in the repository.
 
 ## 3. Demo link or video (YOU)
-- [ ] Record a 5 to 10 minute screen recording following DEMO_GUIDE.md, or deploy the build to a host you choose. Hosting may have rules or costs: decide yourselves.
+- [x] Hosted demo (demo mode): https://ppdk-learning-platform.vercel.app (Vercel, deployed from this project; redeploy with `npx vercel@latest deploy --prod`).
+- [ ] **YOU** Check the course rules allow a public link; if not, ask the lecturer or take the project off Vercel.
+- [ ] Optional: record a 5 to 10 minute screen recording following DEMO_GUIDE.md.
 - [ ] Say clearly in the recording that it is demo mode.
 
 ## 4. What the submission contains

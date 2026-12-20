@@ -1,8 +1,10 @@
-# PPDK Learning Platform (prototype)
+# LifeFeel (prototype)
 
 CSE341 / CKS221 Software Architecture and Design, Assignment 2 (Quality-Driven Software Prototype), Group 22, USM.
 
 A web app for special-needs learners at PPDK USM. It builds on the **LifeFeel** design from Assignment 1: a child plays short, spoken, picture-based activities (emotion recognition first, plus five other learning categories) and earns 10 points per correct answer. A teacher sees progress, manages rewards and exports reports.
+
+**Live demo:** https://ppdk-learning-platform.vercel.app (hosted on Vercel, demo mode, fictional data). The app is named **LifeFeel**; the web address keeps the earlier project name `ppdk-learning-platform`. See "Live deployment" below.
 
 > **Demo mode warning.** Out of the box the app stores everything in your browser. This is for demonstration and testing only. It is **not** a secure system: anyone with browser DevTools can change the data. Real security (row-level security on a database) is written and tested but has **not been run on a live Supabase project**. All people and data are fictional.
 
@@ -58,8 +60,17 @@ Details: [ARCHITECTURE.md](ARCHITECTURE.md). Database and security rules: [DATAB
 | QA1 Usability and accessibility | 0 axe violations on 17 screens; keyboard-only play; targets at least 44 px | [QUALITY_ATTRIBUTES.md](QUALITY_ATTRIBUTES.md) |
 | QA2 Modularity | Sorting module added without editing existing source | same |
 | QA3 Offline resilience | play offline, reload, reconnect, one record on the server | same |
-| QA4 Performance | feedback p95 19 to 27 ms (normal CPU), 59 to 64 ms (4x slowdown); audio hardware latency not measured | same |
+| QA4 Performance | feedback p95 19 to 27 ms (normal CPU), 52 to 64 ms (4x slowdown), over 4 runs; audio hardware latency not measured | same |
 | QA5 Security | 18 PostgreSQL policy attack tests, route guards, CSP; demo mode is not secure | same |
+
+## Live deployment (Vercel)
+
+- Address: https://ppdk-learning-platform.vercel.app (public, no sign-in needed to open it).
+- It is the same production build as `npm run build` (service worker and offline mode included), in **demo mode**: data stays in each visitor's own browser. It is not connected to any database.
+- `vercel.json` makes deep links such as `/student` or `/teacher/login` open `index.html` (single-page-app rewrite) and stops the service worker file from being cached. `.vercelignore` keeps `node_modules`, test output and the artifact build out of the upload.
+- Redeploy (owner's Vercel login needed, no cost on the free plan as far as the group has checked): `npx vercel@latest deploy --prod`.
+- A visitor who opened an older version once may see it for one more page load, because the service worker updates itself in the background.
+- `npm run build:artifact` builds a separate variant (`dist-artifact/`, no service worker, in-memory routing) that was used for a private claude.ai artifact preview. It is not needed for submission and does not affect the normal build.
 
 ## Using a real Supabase project (optional, not yet done)
 

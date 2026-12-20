@@ -2,6 +2,9 @@
 
 Total time about 10 minutes. Everything here uses fictional data. Use **Chrome**.
 
+## Live version
+The same build is hosted at https://ppdk-learning-platform.vercel.app (demo mode, data stays in the visitor's browser). Use it to show the app quickly; use the local preview below for the offline demo, because the DevTools "Offline" switch and "Clear site data" are easier to control locally.
+
 ## Before you start (once)
 ```powershell
 npm install
