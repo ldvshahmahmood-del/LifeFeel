@@ -15,7 +15,7 @@ export default function Category() {
   if (!cat) return <NotFound />
   return (
     <div className="flex flex-col gap-6">
-      <Link to="/student" className="inline-flex items-center gap-2 text-lg font-bold text-sky-700"><ArrowLeft aria-hidden="true" /> Back</Link>
+      <Link to="/student" className="inline-flex min-h-[var(--min-touch)] items-center gap-2 text-lg font-bold text-sky-700"><ArrowLeft aria-hidden="true" /> Back</Link>
       <h1 className="text-4xl font-extrabold"><span aria-hidden="true">{cat.icon}</span> {cat.title}</h1>
       <ul className="flex flex-col gap-4">
         {activitiesIn(cat.id).map((a) => (

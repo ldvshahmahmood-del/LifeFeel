@@ -51,7 +51,13 @@ Legend: [x] done · [ ] pending · [~] in progress
 - [x] Verified: 68 Vitest tests pass (11 new sync/outbox/cache); Playwright e2e in real Chrome passes: login online -> SW controls page -> offline -> deep-link reload served from SW cache -> activity completed -> result in IndexedDB, NOT on server -> dashboard shows new points -> reload keeps it -> reconnect (+4 duplicate online events) -> outbox empties, server has exactly 1 record -> teacher sees it as Recorded
 - [ ] Limits / not verified: Supabase-mode offline (code written, only unit-tested with fakes); real Wi-Fi drop (tested with Chrome's offline emulation); installability prompt; other browsers/Safari; teacher portal offline (not a goal - needs network by design); sign-in itself needs the network in Supabase mode
 - [ ] Demo-mode caveat: the demo "server" is browser storage, so connectivity is gated by navigator.onLine; labelled in the UI banner
-## Phases 7–9
+## Phase 7 - Quality attribute evidence (done, see QUALITY_ATTRIBUTES.md)
+- [x] QA4 latency measured (48 samples x 2 CPU conditions, 3 runs); QA1 axe on 17 screens, touch targets, keyboard, motion, audio
+- [x] QA2 Sorting module added without editing existing source; QA5 security e2e + CSP
+- [x] Defects found and fixed: low-contrast button, focus loss (disabled / Next), small links, empty touch-target measurement
+- [ ] Open: audio latency on real hardware, real tablet, screen reader, live Supabase
+
+## Phases 8-9
 - [ ] Not started
 
 ## Development log
@@ -70,3 +76,5 @@ Legend: [x] done · [ ] pending · [~] in progress
 | 2026-12-20 | Local demo auth moved behind repository.authenticate | localRepository.js, authService.js | Same login code works for demo and Supabase |
 | 2026-12-20 | Outbox-first write path: attempt is queued locally, then synced; completeActivity returns `pending` | activityService.js, offline/* | ADR-03 / QA3 |
 | 2026-12-20 | Playwright runs against the production build with the system Chrome (SW only exists in prod) | playwright.config.js | Avoids browser download; stale `vite preview` on :4173 from my earlier checks had to be stopped before the e2e server could start |
+| 2026-12-20 | Phase 7: aria-disabled instead of disabled for wrong answers; focus moves to next question; production CSP meta tag | ChoiceActivity.jsx, vite.config.js | Keyboard users lost focus (found by the keyboard e2e test); QA1/QA5 |
+| 2026-12-20 | Latency probe now starts at event.timeStamp and ends after paint | utils/latency.js | Earlier single-sample probe started inside the handler and under-reported |

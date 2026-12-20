@@ -1,0 +1,85 @@
+{
+  "measuredAt": "2026-12-20T10:04:55.796Z",
+  "studentTouchTargets": {
+    "minimumRequiredPx": 44,
+    "viewport": "768x1024",
+    "pages": {
+      "student-login": {
+        "controls": 4,
+        "smallestPx": 63
+      },
+      "pin-pad": {
+        "controls": 13,
+        "smallestPx": 63
+      },
+      "dashboard": {
+        "controls": 14,
+        "smallestPx": 45
+      },
+      "category": {
+        "controls": 10,
+        "smallestPx": 45
+      },
+      "play-choice": {
+        "controls": 11,
+        "smallestPx": 45
+      },
+      "play-story": {
+        "controls": 7,
+        "smallestPx": 45
+      },
+      "settings": {
+        "controls": 10,
+        "smallestPx": 45
+      },
+      "stars": {
+        "controls": 5,
+        "smallestPx": 45
+      }
+    }
+  },
+  "teacherTouchTargets": {
+    "minimumRequiredPx": 24,
+    "pages": {
+      "dashboard": {
+        "controls": 12,
+        "smallestPx": 47
+      },
+      "students": {
+        "controls": 10,
+        "smallestPx": 50
+      },
+      "activities": {
+        "controls": 19,
+        "smallestPx": 50
+      },
+      "rewards": {
+        "controls": 11,
+        "smallestPx": 50
+      },
+      "reports": {
+        "controls": 13,
+        "smallestPx": 49.5
+      }
+    }
+  },
+  "keyboard": {
+    "stepsChecked": 12,
+    "everyFocusedControlHadVisibleOutlinePx3orMore": true
+  },
+  "reducedMotion": {
+    "inAppSetting": "verified (transition-duration 0s, persisted across reload)",
+    "osPreference": "verified (prefers-reduced-motion: reduce)"
+  },
+  "audio": {
+    "autoSpeakOnQuestion": true,
+    "listenAgainAlwaysAvailable": true,
+    "settingSilencesAutoSpeech": true,
+    "note": "SpeechSynthesis was stubbed to record calls; actual audibility on a device is not tested."
+  },
+  "textAndContrast": {
+    "baseFontPx": 18,
+    "largeTextFontPx": 22,
+    "highContrastBodyColour": "rgb(0, 0, 0)"
+  }
+}

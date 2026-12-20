@@ -36,7 +36,7 @@ export default function Students() {
             <tbody>
               {rows.map(({ s, sum, acc, last }) => (
                 <tr key={s.id} className="border-t border-slate-100">
-                  <th scope="row" className="p-3"><Link className="font-bold text-indigo-teacher underline" to={`/teacher/students/${s.id}`}><span aria-hidden="true">{s.avatar} </span>{s.displayName}</Link></th>
+                  <th scope="row" className="p-3"><Link className="inline-flex min-h-11 items-center font-bold text-indigo-teacher underline" to={`/teacher/students/${s.id}`}><span aria-hidden="true">{s.avatar} </span>{s.displayName}</Link></th>
                   <td className="p-3">{sum.totalPoints}</td><td className="p-3">{sum.level}</td>
                   <td className="p-3">{sum.completedActivities} / {sum.totalActivities}</td>
                   <td className="p-3">{acc == null ? 'n/a' : `${acc}%`}</td><td className="p-3">{last}</td>

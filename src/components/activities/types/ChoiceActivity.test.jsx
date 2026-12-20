@@ -15,7 +15,7 @@ describe('ChoiceActivity', () => {
     await userEvent.click(screen.getByRole('button', { name: /1 star/ })) // wrong
     expect(screen.getByRole('status')).toHaveTextContent(/not quite yet/i)
     expect(screen.queryByText(/wrong|bad|fail/i)).toBeNull()
-    expect(screen.getByRole('button', { name: /1 star/ })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /1 star/ })).toHaveAttribute('aria-disabled', 'true')
 
     await userEvent.click(screen.getByRole('button', { name: /3 stars/ })) // right
     expect(screen.getByRole('status')).toHaveTextContent(/great job/i)

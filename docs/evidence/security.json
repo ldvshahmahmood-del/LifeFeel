@@ -1,0 +1,41 @@
+{
+  "measuredAt": "2026-12-20T10:05:48.383Z",
+  "anonymous": {
+    "/student": "/student/login",
+    "/student/play/numeracy-count": "/student/login",
+    "/student/settings": "/student/login",
+    "/teacher": "/teacher/login",
+    "/teacher/students": "/teacher/login",
+    "/teacher/students/u-student-1": "/teacher/login",
+    "/teacher/reports": "/teacher/login",
+    "/teacher/rewards": "/teacher/login"
+  },
+  "studentToTeacherPages": {
+    "/teacher": "/student",
+    "/teacher/students": "/student",
+    "/teacher/students/u-student-2": "/student",
+    "/teacher/activities": "/student",
+    "/teacher/rewards": "/student",
+    "/teacher/reports": "/student"
+  },
+  "authentication": {
+    "wrongDoorRejected": true,
+    "sessionLeftBehind": false,
+    "lockoutAfterFailures": 5,
+    "genericErrorMessage": true
+  },
+  "inputHandling": {
+    "htmlInTitleRenderedAsText": true,
+    "scriptExecuted": false,
+    "negativePointsRefused": true
+  },
+  "csp": {
+    "policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'",
+    "legitimateViolations": 0,
+    "injectedInlineScriptBlocked": true
+  },
+  "secretsInBundle": {
+    "scannedFiles": 19,
+    "hits": []
+  }
+}

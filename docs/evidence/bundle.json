@@ -1,0 +1,108 @@
+{
+  "measuredAt": "2026-12-20T10:03:33.924Z",
+  "note": "Entry bundle (index-*.js + index-*.css) is what every first visit downloads; page chunks load on demand.",
+  "entryGzipKB": 100.5,
+  "allAssetsGzipKB": 123.8,
+  "files": [
+    {
+      "file": "index.js",
+      "rawKB": 301.1,
+      "gzipKB": 95.4
+    },
+    {
+      "file": "index.css",
+      "rawKB": 22.5,
+      "gzipKB": 5.1
+    },
+    {
+      "file": "Play.js",
+      "rawKB": 13.1,
+      "gzipKB": 4.1
+    },
+    {
+      "file": "workbox-window.prod.es5.js",
+      "rawKB": 5.5,
+      "gzipKB": 2.1
+    },
+    {
+      "file": "StudentDetail.js",
+      "rawKB": 5.5,
+      "gzipKB": 1.9
+    },
+    {
+      "file": "teacherService.js",
+      "rawKB": 4.4,
+      "gzipKB": 1.9
+    },
+    {
+      "file": "Reports.js",
+      "rawKB": 4.3,
+      "gzipKB": 1.7
+    },
+    {
+      "file": "Dashboard.js",
+      "rawKB": 4.1,
+      "gzipKB": 1.6
+    },
+    {
+      "file": "Dashboard.js",
+      "rawKB": 4.2,
+      "gzipKB": 1.6
+    },
+    {
+      "file": "Activities.js",
+      "rawKB": 3.2,
+      "gzipKB": 1.3
+    },
+    {
+      "file": "Rewards.js",
+      "rawKB": 3,
+      "gzipKB": 1.2
+    },
+    {
+      "file": "Students.js",
+      "rawKB": 2.4,
+      "gzipKB": 1.2
+    },
+    {
+      "file": "FilterBar.js",
+      "rawKB": 2.7,
+      "gzipKB": 1.1
+    },
+    {
+      "file": "Category.js",
+      "rawKB": 1.4,
+      "gzipKB": 0.7
+    },
+    {
+      "file": "Rewards.js",
+      "rawKB": 1.4,
+      "gzipKB": 0.7
+    },
+    {
+      "file": "Settings.js",
+      "rawKB": 1.2,
+      "gzipKB": 0.7
+    },
+    {
+      "file": "virtual_pwa.js",
+      "rawKB": 1,
+      "gzipKB": 0.6
+    },
+    {
+      "file": "BarList.js",
+      "rawKB": 0.6,
+      "gzipKB": 0.4
+    },
+    {
+      "file": "useClassData.js",
+      "rawKB": 0.3,
+      "gzipKB": 0.3
+    },
+    {
+      "file": "play.js",
+      "rawKB": 0.2,
+      "gzipKB": 0.2
+    }
+  ]
+}

@@ -3,8 +3,22 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// Content-Security-Policy for production builds only (the dev server needs inline/eval for hot reload).
+// 'unsafe-inline' is allowed for STYLES only (React inline style attributes); scripts must come from our own origin.
+const CSP = [
+  "default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data:",
+  "font-src 'self'", "connect-src 'self' https://*.supabase.co wss://*.supabase.co", "worker-src 'self'",
+  "manifest-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'",
+].join('; ')
+const cspPlugin = () => ({
+  name: 'ppdk-csp',
+  apply: 'build',
+  transformIndexHtml: (html) => html.replace('<head>', `<head>\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`),
+})
+
 export default defineConfig({
   plugins: [
+    cspPlugin(),
     react(),
     tailwindcss(),
     VitePWA({

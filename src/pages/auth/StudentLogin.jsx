@@ -34,7 +34,7 @@ export default function StudentLogin() {
 
   return (
     <main className="mx-auto max-w-3xl px-6 py-10">
-      <Link to="/" className="inline-flex items-center gap-2 text-lg font-bold text-sky-700"><ArrowLeft aria-hidden="true" /> Back</Link>
+      <Link to="/" className="inline-flex min-h-[var(--min-touch)] items-center gap-2 text-lg font-bold text-sky-700"><ArrowLeft aria-hidden="true" /> Back</Link>
       {!chosen ? (
         <>
           <h1 className="mt-6 text-4xl font-extrabold">Hello! Who is learning today?</h1>

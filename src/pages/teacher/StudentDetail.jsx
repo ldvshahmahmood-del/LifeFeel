@@ -22,7 +22,7 @@ export default function StudentDetail() {
 
   return (
     <div className="flex flex-col gap-6">
-      <Link to="/teacher/students" className="inline-flex items-center gap-2 font-semibold text-indigo-teacher"><ArrowLeft aria-hidden="true" size={18} /> All students</Link>
+      <Link to="/teacher/students" className="inline-flex min-h-11 items-center gap-2 font-semibold text-indigo-teacher"><ArrowLeft aria-hidden="true" size={18} /> All students</Link>
       <h1 className="text-3xl font-extrabold"><span aria-hidden="true">{d.student.avatar}</span> {d.student.displayName}</h1>
       <p className="text-ink-soft">{d.totalPoints} points · Level {d.level} · {d.completedActivities} of {d.totalActivities} activities done · first-try accuracy {d.accuracy == null ? 'n/a' : `${d.accuracy}%`}</p>
       {notice && <p role="status" className="rounded-lg bg-mint-100 p-3 font-semibold">{notice}</p>}

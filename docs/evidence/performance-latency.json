@@ -1,0 +1,29 @@
+{
+  "measuredAt": "2026-12-20T10:05:20.897Z",
+  "browser": "Chrome 159.0.8154.59",
+  "viewport": "1024x768",
+  "build": "production (vite preview, localhost)",
+  "runs": {
+    "cpu-1x": {
+      "samples": 48,
+      "p50": 14.8,
+      "p95": 27.2,
+      "max": 30.3,
+      "firstInteraction": 27.2,
+      "correct": 21.6,
+      "retry": 27.2,
+      "audioScheduledP95": 2.7
+    },
+    "cpu-4x-throttle (slow tablet approximation)": {
+      "samples": 48,
+      "p50": 37.4,
+      "p95": 59.4,
+      "max": 83.4,
+      "firstInteraction": 83.4,
+      "correct": 54.1,
+      "retry": 59.4,
+      "audioScheduledP95": 19.2
+    }
+  },
+  "notIncluded": "Touchscreen/OS input latency and audio-device output latency are not measured by this test."
+}

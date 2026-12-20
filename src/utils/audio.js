@@ -1,6 +1,8 @@
 // Audio support (A1 "Audio Support Module"). Speech uses the browser's built-in
 // SpeechSynthesis (no network, works offline). Feedback tones use the Web Audio API
 // so they start instantly (<100 ms budget, measured in Phase 7).
+import { markAudioScheduled } from './latency'
+
 let ctx
 
 export function unlockAudio() {
@@ -27,6 +29,7 @@ const NOTES = { correct: [523, 659, 784], retry: [392, 330], finish: [523, 659, 
 
 export function playTone(kind, enabled = true) {
   if (!enabled || !ctx) return
+  markAudioScheduled()
   const t0 = ctx.currentTime
   NOTES[kind].forEach((f, i) => {
     const o = ctx.createOscillator()
@@ -40,4 +43,10 @@ export function playTone(kind, enabled = true) {
     o.start(t0 + i * 0.12)
     o.stop(t0 + i * 0.12 + 0.25)
   })
+}
+
+// Hardware/driver delay the browser reports for the audio path (seconds -> ms). 0/undefined when unavailable.
+export function getAudioLatency() {
+  if (!ctx) return null
+  return { baseMs: (ctx.baseLatency ?? 0) * 1000, outputMs: (ctx.outputLatency ?? 0) * 1000 }
 }

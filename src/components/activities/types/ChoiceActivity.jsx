@@ -21,12 +21,20 @@ export default function ChoiceActivity({ activity, prefs, onComplete }) {
   const q = activity.questions[index]
   const last = index === activity.questions.length - 1
 
+  const headingRef = useRef(null)
+  const firstRender = useRef(true)
   useEffect(() => { speak(q.prompt, prefs.audioInstructions) }, [q, prefs.audioInstructions])
+  // After "Next" the focused button disappears; move focus to the new question so keyboard and
+  // screen-reader users do not lose their place.
+  useEffect(() => {
+    if (firstRender.current) { firstRender.current = false; return }
+    headingRef.current?.focus()
+  }, [index])
   useEffect(() => { if (status !== 'idle') endInteraction(status) }, [status])
 
-  function choose(option) {
-    if (status === 'correct') return
-    startInteraction()
+  function choose(option, event) {
+    if (status === 'correct' || wrong.has(option.id)) return
+    startInteraction(event)
     unlockAudio()
     const nextTries = tries + 1
     setTries(nextTries)
@@ -54,7 +62,7 @@ export default function ChoiceActivity({ activity, prefs, onComplete }) {
     <section aria-labelledby="q-title" className="mx-auto flex max-w-3xl flex-col items-center gap-6">
       <p className="text-lg font-semibold text-ink-soft">Question {index + 1} of {activity.questions.length}</p>
       <div className="flex min-h-40 items-center justify-center rounded-card bg-sky-50 p-6 shadow-soft w-full"><Visual visual={q.visual} /></div>
-      <h2 id="q-title" className="text-center text-3xl font-bold">{q.prompt}</h2>
+      <h2 id="q-title" ref={headingRef} tabIndex={-1} className="text-center text-3xl font-bold outline-none">{q.prompt}</h2>
       <Button variant="soft" icon={Volume2} onClick={() => { unlockAudio(); speak(q.prompt, true) }}>Listen again</Button>
 
       <ul className="grid w-full grid-cols-2 gap-4 sm:grid-cols-3">
@@ -65,8 +73,9 @@ export default function ChoiceActivity({ activity, prefs, onComplete }) {
             <li key={o.id}>
               <button
                 type="button"
-                onClick={() => choose(o)}
-                disabled={isWrong || status === 'correct'}
+                onClick={(e) => choose(o, e)}
+                // aria-disabled (not `disabled`) so keyboard focus is not thrown away after a wrong answer
+                aria-disabled={isWrong || status === 'correct'}
                 aria-pressed={picked === o.id}
                 className={`flex min-h-32 w-full flex-col items-center justify-center gap-2 rounded-card border-4 p-4 text-2xl font-bold transition-transform active:scale-95 ${
                   isRight ? 'border-mint-500 bg-mint-100' : isWrong ? 'border-dashed border-ink-soft bg-white opacity-60' : 'border-sky-500 bg-white hover:bg-sky-50'}`}

@@ -1,0 +1,74 @@
+{
+  "measuredAt": "2026-12-20T10:05:14.813Z",
+  "standard": "axe-core, tags wcag2a, wcag2aa, wcag21a, wcag21aa",
+  "pages": {
+    "home": {
+      "passes": 9,
+      "violations": []
+    },
+    "student-login": {
+      "passes": 13,
+      "violations": []
+    },
+    "student-pin-pad": {
+      "passes": 15,
+      "violations": []
+    },
+    "student-dashboard": {
+      "passes": 23,
+      "violations": []
+    },
+    "student-category": {
+      "passes": 21,
+      "violations": []
+    },
+    "student-play-choice": {
+      "passes": 23,
+      "violations": []
+    },
+    "student-play-retry-feedback": {
+      "passes": 23,
+      "violations": []
+    },
+    "student-play-story": {
+      "passes": 20,
+      "violations": []
+    },
+    "student-stars": {
+      "passes": 21,
+      "violations": []
+    },
+    "student-settings": {
+      "passes": 23,
+      "violations": []
+    },
+    "teacher-login": {
+      "passes": 14,
+      "violations": []
+    },
+    "teacher-dashboard": {
+      "passes": 27,
+      "violations": []
+    },
+    "teacher-students": {
+      "passes": 23,
+      "violations": []
+    },
+    "teacher-student-detail": {
+      "passes": 24,
+      "violations": []
+    },
+    "teacher-activities": {
+      "passes": 22,
+      "violations": []
+    },
+    "teacher-rewards": {
+      "passes": 24,
+      "violations": []
+    },
+    "teacher-reports": {
+      "passes": 27,
+      "violations": []
+    }
+  }
+}

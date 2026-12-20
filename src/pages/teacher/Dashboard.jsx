@@ -80,7 +80,7 @@ export default function Dashboard() {
             <ul className="flex flex-col gap-3">
               {view.attention.map(({ student, reasons }) => (
                 <li key={student.id} className="rounded-lg bg-coral-100 p-3 text-sm">
-                  <Link to={`/teacher/students/${student.id}`} className="font-bold underline">{student.displayName}</Link>
+                  <Link to={`/teacher/students/${student.id}`} className="inline-flex min-h-11 items-center font-bold underline">{student.displayName}</Link>
                   <ul className="list-disc pl-5">{reasons.map((r) => <li key={r}>{r}</li>)}</ul>
                 </li>
               ))}

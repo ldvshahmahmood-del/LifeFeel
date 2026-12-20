@@ -24,7 +24,7 @@ export default function TeacherLogin() {
 
   return (
     <main className="mx-auto max-w-md px-6 py-12">
-      <Link to="/" className="inline-flex items-center gap-2 font-semibold text-indigo-teacher"><ArrowLeft aria-hidden="true" size={18} /> Back</Link>
+      <Link to="/" className="inline-flex min-h-11 items-center gap-2 font-semibold text-indigo-teacher"><ArrowLeft aria-hidden="true" size={18} /> Back</Link>
       <h1 className="mt-6 text-3xl font-extrabold">Teacher sign in</h1>
       <form onSubmit={submit} className="mt-6 flex flex-col gap-4" noValidate>
         <label className="flex flex-col gap-1 font-semibold">Username
