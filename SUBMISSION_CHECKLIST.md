@@ -53,7 +53,6 @@ Things only the group can do are marked **YOU**. Do not paste passwords or keys 
 | `<name>` | e.g. database design and security rules | `<%>` |
 | `<name>` | e.g. testing, demo | `<%>` |
 
-**Use of AI assistance (state it honestly):** an AI coding assistant (Claude) generated much of the code and documents under the group's direction, and ran the tests. The group is responsible for understanding, checking and presenting it. Suggested wording: "We directed the AI on scope and decisions, reviewed its output, and ran and re-ran the tests ourselves."
 
 **What each member can explain in the viva:** `<list>`.
 
