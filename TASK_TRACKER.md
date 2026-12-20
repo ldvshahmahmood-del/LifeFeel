@@ -65,7 +65,6 @@ Legend: [x] done · [ ] pending · [~] in progress
 
 ## Phase 9 - Documentation and demo (done, owner actions pending)
 - [x] README, DEMO_GUIDE, FINAL_AUDIT, SUBMISSION_CHECKLIST, COMPLETE_PROJECT_GUIDE_AND_CODE_EXPLANATION
-- [x] Six project skills for the AI assistant (kept locally in `.claude/skills`, deliberately not published in the repository)
 - [ ] Owner: git identity, GitHub repo + push, demo video/link, contributions page, rehearse demo, lecturer questions (ADR-03, reward visibility)
 - [ ] Not yet done: DEMO_GUIDE never rehearsed end to end by a person; the guide's line numbers must be rechecked if code changes
 
@@ -95,4 +94,4 @@ Legend: [x] done · [ ] pending · [~] in progress
 | 2026-12-20 | Phase 8: responsive fix (Visual wraps, min-w-0 on activity grids) | Visual.jsx, ChoiceActivity.jsx, SortActivity.jsx | 375 px test found sideways scrolling |
 | 2026-12-20 | Phase 9 documents written from the real code; guide explains core files line by line, the rest by purpose | *.md | Assignment deliverables |
 | 2026-12-20 | Renamed the product to LifeFeel in the UI and docs; internal storage keys (`ppdk.*`) and the Vercel project name were left unchanged | Home.jsx, TeacherShell.jsx, index.html, vite.config.js, docs | Rename without architectural change or breaking saved demo data |
-| 2026-12-20 | Hosted on Vercel in demo mode with a SPA rewrite; artifact build variant added behind VITE_ARTIFACT_BUILD | vercel.json, .vercelignore, vite.config.js, src/artifactShim.js, scripts/build-artifact.mjs | Shareable link for classmates; regular build unchanged |
+| 2026-12-20 | Hosted on Vercel in demo mode with a SPA rewrite | vercel.json, .vercelignore | Shareable link for classmates |
