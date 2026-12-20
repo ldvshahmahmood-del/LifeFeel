@@ -16,23 +16,12 @@ const cspPlugin = () => ({
   transformIndexHtml: (html) => html.replace('<head>', `<head>\n    <meta http-equiv="Content-Security-Policy" content="${CSP}" />`),
 })
 
-// Sandboxed "artifact" build (npm run build:artifact): relative URLs, no service worker, no own CSP
-// (the host applies its own), output in dist-artifact/.
-const ARTIFACT = process.env.VITE_ARTIFACT_BUILD === '1'
-const artifactHtml = () => ({
-  name: 'ppdk-artifact-html',
-  transformIndexHtml: (html) => html.replace('</title>', `</title>
-    <meta name="claude:search" content="A child-friendly learning app with a student portal and a teacher portal. Children play spoken, picture-based activities such as recognising emotions, counting and sorting, and earn points and stars. Teachers see progress, assign activities, manage rewards and view reports. Pastel, large buttons, demo data only." />`),
-})
-
 export default defineConfig({
-  base: ARTIFACT ? './' : '/',
-  build: ARTIFACT ? { outDir: 'dist-artifact' } : {},
   plugins: [
-    ...(ARTIFACT ? [artifactHtml()] : [cspPlugin()]),
+    cspPlugin(),
     react(),
     tailwindcss(),
-    ...(ARTIFACT ? [] : [VitePWA({
+    VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
@@ -54,7 +43,7 @@ export default defineConfig({
         navigateFallback: '/index.html',
         cleanupOutdatedCaches: true,
       },
-    })]),
+    }),
   ],
   test: {
     environment: 'jsdom',
