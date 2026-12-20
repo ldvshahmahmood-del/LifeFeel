@@ -67,11 +67,9 @@ Details: [ARCHITECTURE.md](ARCHITECTURE.md). Database and security rules: [DATAB
 
 - Address: https://ppdk-learning-platform.vercel.app (public, no sign-in needed to open it).
 - It is the same production build as `npm run build` (service worker and offline mode included), in **demo mode**: data stays in each visitor's own browser. It is not connected to any database.
-- `vercel.json` makes deep links such as `/student` or `/teacher/login` open `index.html` (single-page-app rewrite) and stops the service worker file from being cached. `.vercelignore` keeps `node_modules`, test output and the artifact build out of the upload.
+- `vercel.json` makes deep links such as `/student` or `/teacher/login` open `index.html` (single-page-app rewrite) and stops the service worker file from being cached. `.vercelignore` keeps `node_modules`, test output out of the upload.
 - Redeploy (owner's Vercel login needed, no cost on the free plan as far as the group has checked): `npx vercel@latest deploy --prod`.
 - A visitor who opened an older version once may see it for one more page load, because the service worker updates itself in the background.
-- `npm run build:artifact` builds a separate variant (`dist-artifact/`, no service worker, in-memory routing) that was used for a private claude.ai artifact preview. It is not needed for submission and does not affect the normal build.
-
 ## Using a real Supabase project (optional, not yet done)
 
 1. Create a Supabase project (the owner does this; it may have a cost).
