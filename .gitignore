@@ -6,9 +6,5 @@ dist
 playwright-report
 test-results
 *.log
-dist-artifact
 
 .vercel
-
-# Local AI-assistant tooling (kept on disk, not published)
-.claude/
