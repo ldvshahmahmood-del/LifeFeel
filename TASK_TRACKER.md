@@ -57,7 +57,13 @@ Legend: [x] done · [ ] pending · [~] in progress
 - [x] Defects found and fixed: low-contrast button, focus loss (disabled / Next), small links, empty touch-target measurement
 - [ ] Open: audio latency on real hardware, real tablet, screen reader, live Supabase
 
-## Phases 8-9
+## Phase 8 - Testing (done, see TEST_PLAN.md, TEST_CASES.md)
+- [x] 71 unit/DB tests and 23 browser tests pass (0 flaky); build OK
+- [x] New journey tests (student, story, teacher assign/filter/CSV/reward, sample toggle, 375 px)
+- [x] Bug found and fixed: activity page scrolled sideways on phones
+- [ ] Manual items: print/PDF, real Wi-Fi drop, screen reader, real device audio, user session, live Supabase
+
+## Phase 9 - Documentation and demo
 - [ ] Not started
 
 ## Development log
@@ -78,3 +84,4 @@ Legend: [x] done · [ ] pending · [~] in progress
 | 2026-12-20 | Playwright runs against the production build with the system Chrome (SW only exists in prod) | playwright.config.js | Avoids browser download; stale `vite preview` on :4173 from my earlier checks had to be stopped before the e2e server could start |
 | 2026-12-20 | Phase 7: aria-disabled instead of disabled for wrong answers; focus moves to next question; production CSP meta tag | ChoiceActivity.jsx, vite.config.js | Keyboard users lost focus (found by the keyboard e2e test); QA1/QA5 |
 | 2026-12-20 | Latency probe now starts at event.timeStamp and ends after paint | utils/latency.js | Earlier single-sample probe started inside the handler and under-reported |
+| 2026-12-20 | Phase 8: responsive fix (Visual wraps, min-w-0 on activity grids) | Visual.jsx, ChoiceActivity.jsx, SortActivity.jsx | 375 px test found sideways scrolling |

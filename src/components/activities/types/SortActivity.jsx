@@ -45,7 +45,7 @@ export default function SortActivity({ activity, prefs, onComplete }) {
   }
 
   return (
-    <section aria-labelledby="sort-q" className="mx-auto flex max-w-3xl flex-col items-center gap-6">
+    <section aria-labelledby="sort-q" className="mx-auto flex w-full min-w-0 max-w-3xl flex-col items-center gap-6">
       <p className="text-lg font-semibold text-ink-soft">Animal {index + 1} of {activity.questions.length}</p>
       <div className="flex min-h-40 w-full items-center justify-center rounded-card bg-lilac-100 p-6 shadow-soft"><Visual visual={q.visual} /></div>
       <h2 id="sort-q" ref={heading} tabIndex={-1} className="text-center text-3xl font-bold outline-none">{q.prompt}</h2>
@@ -54,7 +54,7 @@ export default function SortActivity({ activity, prefs, onComplete }) {
         {q.options.map((bin) => {
           const isWrong = wrong.has(bin.id), isRight = status === 'correct' && bin.id === q.answer
           return (
-            <li key={bin.id}>
+            <li key={bin.id} className="min-w-0">
               <button type="button" onClick={(e) => drop(bin, e)} aria-disabled={isWrong || status === 'correct'}
                 className={`flex min-h-40 w-full flex-col items-center justify-center gap-2 rounded-card border-4 p-4 text-3xl font-bold ${isRight ? 'border-mint-500 bg-mint-100' : isWrong ? 'border-dashed border-ink-soft opacity-60' : 'border-sky-500 bg-white hover:bg-sky-50'}`}>
                 <Visual visual={bin.visual} size="sm" /><span>{bin.label}</span>

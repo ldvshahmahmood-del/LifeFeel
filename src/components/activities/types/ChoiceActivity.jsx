@@ -59,10 +59,10 @@ export default function ChoiceActivity({ activity, prefs, onComplete }) {
   }
 
   return (
-    <section aria-labelledby="q-title" className="mx-auto flex max-w-3xl flex-col items-center gap-6">
+    <section aria-labelledby="q-title" className="mx-auto flex w-full min-w-0 max-w-3xl flex-col items-center gap-6">
       <p className="text-lg font-semibold text-ink-soft">Question {index + 1} of {activity.questions.length}</p>
       <div className="flex min-h-40 items-center justify-center rounded-card bg-sky-50 p-6 shadow-soft w-full"><Visual visual={q.visual} /></div>
-      <h2 id="q-title" ref={headingRef} tabIndex={-1} className="text-center text-3xl font-bold outline-none">{q.prompt}</h2>
+      <h2 id="q-title" ref={headingRef} tabIndex={-1} className="break-words text-center text-3xl font-bold outline-none">{q.prompt}</h2>
       <Button variant="soft" icon={Volume2} onClick={() => { unlockAudio(); speak(q.prompt, true) }}>Listen again</Button>
 
       <ul className="grid w-full grid-cols-2 gap-4 sm:grid-cols-3">
@@ -70,7 +70,7 @@ export default function ChoiceActivity({ activity, prefs, onComplete }) {
           const isWrong = wrong.has(o.id)
           const isRight = status === 'correct' && o.id === q.answer
           return (
-            <li key={o.id}>
+            <li key={o.id} className="min-w-0">
               <button
                 type="button"
                 onClick={(e) => choose(o, e)}
