@@ -1,0 +1,1 @@
+import{M as e,P as t,b as n}from"./index-BDXJ0OMZ.js";import{i as r}from"./teacherService-ZeRV1GA5.js";var i=t(e(),1);function a(){let{user:e}=n(),[t,a]=i.useState(null),[o,s]=i.useState(``),c=i.useCallback(()=>r(e.id).then(a).catch(e=>s(e.message)),[e.id]);return i.useEffect(()=>{c()},[c]),{data:t,error:o,reload:c}}export{a as t};
