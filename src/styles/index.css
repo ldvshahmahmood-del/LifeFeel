@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+/* ---------- PPDK design tokens ----------
+   Student portal: warm, soft pastels, big shapes.
+   Teacher portal: calmer, denser, slate/indigo.
+   Colour is never the only signal (icons + text always accompany it). */
+@theme {
+  --font-sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+
+  --color-ink: #1f2a37;
+  --color-ink-soft: #4b5a6b;
+  --color-paper: #fffdf8;
+
+  --color-sky-50: #eef6fd;
+  --color-sky-100: #d9ebfa;
+  --color-sky-500: #4a90d9;
+  --color-sky-700: #2b5f9a;
+
+  --color-mint-100: #dcf3e6;
+  --color-mint-500: #3fae7a;
+  --color-mint-700: #1f7a52;
+
+  --color-butter-100: #fff2c9;
+  --color-butter-500: #f2b632;
+
+  --color-coral-100: #ffe1d6;
+  --color-coral-500: #ee7a55;
+
+  --color-lilac-100: #e8e2fa;
+  --color-lilac-500: #8a76d6;
+
+  --color-slate-teacher: #31405a;
+  --color-indigo-teacher: #4757c9;
+
+  --radius-card: 1.5rem;
+  --radius-pill: 999px;
+  --shadow-soft: 0 6px 20px rgb(31 42 55 / 0.08);
+  --min-touch: 3.5rem; /* 56px >= WCAG 2.5.5 target size */
+}
+
+html { font-size: 18px; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  line-height: 1.5;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 4px solid var(--color-indigo-teacher);
+  outline-offset: 3px;
+}
+
+/* Reduced motion: honour OS preference and the in-app setting */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after { animation: none !important; transition: none !important; }
+
+/* High-contrast preference toggled from the accessibility settings */
+html[data-contrast="high"] {
+  --color-ink: #000;
+  --color-ink-soft: #1a1a1a;
+  --color-paper: #fff;
+}
+
+@media print {
+  body { background: #fff; }
+  main { padding: 0 !important; }
+}
