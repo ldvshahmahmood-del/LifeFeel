@@ -333,20 +333,5 @@ Three decisions in order: still loading? show "Loading". No user? go to that por
 
 ---
 
-## Part 8. Lecturer Q&A (prepare your own words)
-
-1. **Why layered architecture?** Pages, rules and storage change for different reasons. Keeping them apart let us swap storage (demo to Supabase) without changing the rules, and test the rules without a screen.
-2. **Which quality attributes and how did you prove them?** QA1 to QA5; evidence table in QUALITY_ATTRIBUTES.md; each has measured numbers and written limits.
-3. **Is 100 ms really met?** Visual feedback: yes, measured, p95 19 to 27 ms normally and 59 to 64 ms with the CPU slowed 4x (worst 83 to 96 ms, so margin is thin). Sound: we measured when sound is scheduled, not device output, so we do not claim it.
-4. **Is it secure?** The database design is, and 18 attack tests prove it on real PostgreSQL. The demo mode is not, and we say so on screen. We never ran it on live Supabase.
-5. **Why did you change Assignment 1's offline limitation?** The brief asks for fault tolerance. Children lose Wi-Fi; losing their work is unacceptable. We disclosed it as ADR-03.
-6. **How does a client not cheat?** The browser only sends which option was picked. The database checks it against a key students cannot read.
-7. **What if the same result is sent twice?** The browser-made UUID is the primary key; the database returns the stored row instead of inserting again. Tested in the sync tests, the SQL tests and the offline e2e test (exactly one record).
-8. **How is it modular?** Content is data in manifests, activity types are plug-in files, both discovered automatically. We proved it by adding the Sorting module with zero edits to existing source.
-9. **What did testing find?** 10 defects (TEST_PLAN.md section 8), including a contrast failure, lost keyboard focus and sideways scrolling on phones.
-10. **What would you do next?** Run on a live Supabase project, test on a real tablet with PPDK staff, measure audio latency on hardware, screen-reader test, and replace PIN login with something stronger for older users.
-11. **Did AI write this?** Yes, largely, under our direction; we reviewed it and ran the tests. (Be honest. See SUBMISSION_CHECKLIST.md.)
-12. **Why can students not see rewards management?** Assignment 1 says students must not see reports or reward management; they see only their own points and stars. This is an open question for the lecturer.
-
-## Part 9. Glossary
+## Part 8. Glossary
 **ADR** architecture decision record. **Adapter** code that makes one thing look like another interface. **Idempotent** doing it twice has the same effect as once. **Outbox** local queue of work waiting to be sent. **PWA** web app that can work offline and be installed. **Service worker** background script that can answer requests from a saved copy. **RLS** database rules about which rows a user can touch. **RBAC** role-based access control. **CSP** a browser rule listing where scripts may come from. **axe** accessibility checker. **WCAG** the web accessibility guidelines. **p95** the value 95% of samples are below. **Dependency injection** passing what a function needs as arguments, so tests can pass fakes.
